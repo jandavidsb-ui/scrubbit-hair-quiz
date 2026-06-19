@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrubbit Hair Quiz — Find Your Perfect Bar</title>
+<style>
+:root {
+  --oat:#F4F1E8; --linen:#E7DDD0; --charcoal:#2C2A28;
+  --taupe:#8B7D70; --blush:#E8C8D0; --sage:#7A9470;
+  --mp:#9B7A00; --bv:#3B4FC4; --rh:#9C3060;
+  --cc:#1A6B45; --ga:#2A5E22; --bb:#4A4A4A;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Helvetica Neue',Arial,sans-serif;background:var(--oat);color:var(--charcoal);min-height:100vh;}
+
+/* HEADER */
+.hdr{position:sticky;top:0;background:var(--charcoal);color:var(--oat);display:flex;align-items:center;
+  justify-content:space-between;padding:13px 24px;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.18);}
+.hdr-brand{font-size:17px;font-weight:300;letter-spacing:4px;text-transform:uppercase;}
+.hdr-sub{font-size:9px;letter-spacing:2px;color:var(--blush);text-transform:uppercase;margin-top:1px;}
+.lang-wrap{display:flex;gap:3px;background:rgba(255,255,255,.1);border-radius:20px;padding:3px;}
+.lbtn{border:none;background:transparent;color:rgba(255,255,255,.55);padding:5px 12px;
+  border-radius:16px;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:1px;transition:.2s;}
+.lbtn.on{background:var(--blush);color:var(--charcoal);}
+
+/* CONTAINER */
+.wrap{max-width:660px;margin:0 auto;padding:0 20px 60px;}
+.screen{display:none;}.screen.on{display:block;}
+
+/* ── INTRO ── */
+.intro{text-align:center;padding:64px 0 40px;}
+.badge{display:inline-block;background:var(--blush);color:var(--charcoal);font-size:10px;
+  font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;
+  border-radius:20px;margin-bottom:28px;}
+.intro h1{font-size:34px;font-weight:300;letter-spacing:.5px;margin-bottom:14px;line-height:1.28;}
+.intro .sub{font-size:14px;color:var(--taupe);margin-bottom:44px;line-height:1.65;
+  max-width:400px;margin-left:auto;margin-right:auto;}
+.steps{display:flex;justify-content:center;gap:28px;margin-bottom:52px;flex-wrap:wrap;}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;
+  color:var(--taupe);letter-spacing:.5px;text-transform:uppercase;}
+.step-n{width:34px;height:34px;border-radius:50%;background:var(--linen);
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--charcoal);}
+.btn-p{background:var(--charcoal);color:var(--oat);border:none;padding:17px 52px;
+  border-radius:40px;font-size:13px;font-weight:400;letter-spacing:2.5px;text-transform:uppercase;
+  cursor:pointer;transition:.2s;}
+.btn-p:hover{background:#3a3836;transform:translateY(-1px);}
+
+/* ── PROGRESS ── */
+.prog-wrap{padding:24px 0 0;margin-bottom:28px;}
+.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--taupe);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:9px;}
+.prog-track{height:2px;background:var(--linen);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--charcoal);border-radius:2px;transition:width .4s ease;}
+
+/* ── QUESTION CARD ── */
+.qcard{background:#fff;border-radius:18px;padding:32px 28px;margin-bottom:20px;
+  box-shadow:0 2px 16px rgba(0,0,0,.07);}
+.qnum{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--taupe);margin-bottom:12px;}
+.qtext{font-size:21px;font-weight:300;line-height:1.35;margin-bottom:6px;}
+.qsub{font-size:13px;color:var(--taupe);margin-bottom:26px;line-height:1.5;}
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{border:1.5px solid var(--linen);background:var(--oat);border-radius:12px;
+  padding:14px 18px;text-align:left;cursor:pointer;transition:.15s;
+  display:flex;align-items:center;gap:14px;width:100%;}
+.opt:hover{border-color:var(--taupe);background:#fff;}
+.opt.sel{border-color:var(--charcoal);background:var(--charcoal);color:#fff;}
+.opt.sel .opt-d{color:rgba(255,255,255,.65);}
+.opt-em{font-size:20px;flex-shrink:0;width:30px;text-align:center;}
+.opt-body{flex:1;}
+.opt-t{font-size:14px;font-weight:500;margin-bottom:2px;}
+.opt-d{font-size:12px;color:var(--taupe);}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
+.btn-back{background:transparent;border:1.5px solid var(--linen);color:var(--taupe);
+  padding:12px 24px;border-radius:30px;cursor:pointer;font-size:13px;letter-spacing:1px;transition:.15s;}
+.btn-back:hover{border-color:var(--taupe);color:var(--charcoal);}
+.btn-next{background:var(--charcoal);color:var(--oat);border:none;padding:13px 34px;
+  border-radius:30px;cursor:pointer;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  transition:.15s;opacity:.35;pointer-events:none;}
+.btn-next.on{opacity:1;pointer-events:auto;}
+.btn-next.on:hover{background:#3a3836;}
+
+/* ── RESULT ── */
+.rhdr{text-align:center;padding:48px 0 30px;}
+.rbadge{display:inline-block;background:var(--sage);color:#fff;font-size:10px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:18px;}
+.rhdr h2{font-size:27px;font-weight:300;letter-spacing:.3px;margin-bottom:8px;}
+.rhdr p{font-size:13px;color:var(--taupe);}
+
+.tier{background:#fff;border-radius:18px;margin-bottom:14px;overflow:hidden;
+  box-shadow:0 2px 14px rgba(0,0,0,.07);}
+.tier-hdr{padding:14px 22px;font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:#fff;}
+.t-daily{background:var(--charcoal);}
+.t-sec{background:var(--taupe);}
+.t-wk{background:var(--sage);}
+.tier-body{padding:22px 22px 18px;}
+
+.brow{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;
+  padding-bottom:16px;border-bottom:1px solid var(--linen);}
+.brow:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+.bico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0;}
+.binfo{flex:1;}
+.btype{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--taupe);margin-bottom:3px;}
+.bname{font-size:17px;font-weight:600;margin-bottom:2px;}
+.bsubt{font-size:12px;color:var(--taupe);margin-bottom:7px;}
+.bdesc{font-size:12px;color:#555;line-height:1.55;margin-bottom:9px;}
+.bkeys{display:flex;flex-wrap:wrap;gap:6px;}
+.bkey{font-size:10px;padding:3px 9px;border-radius:12px;border:1px solid;font-weight:600;}
+.bsame{font-size:11px;color:var(--taupe);margin-top:7px;font-style:italic;}
+
+.cnote{background:var(--linen);border-radius:10px;padding:11px 15px;
+  font-size:12px;color:var(--charcoal);margin-top:14px;line-height:1.6;}
+.cnote strong{font-weight:700;}
+.wk-how{background:#f0f5ef;border-radius:10px;padding:11px 15px;
+  font-size:12px;color:#4a5e48;margin-top:14px;line-height:1.6;border-left:3px solid var(--sage);}
+.why-note{background:#f5f3f0;border-radius:10px;padding:12px 16px;
+  font-size:12px;color:var(--charcoal);margin-top:14px;line-height:1.65;
+  border-left:3px solid var(--taupe);}
+.why-lbl{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--taupe);margin-bottom:5px;}
+
+.retake-w{text-align:center;padding:28px 0 8px;}
+.btn-rt{background:transparent;border:1.5px solid var(--linen);color:var(--taupe);
+  padding:13px 34px;border-radius:30px;cursor:pointer;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;transition:.15s;}
+.btn-rt:hover{border-color:var(--charcoal);color:var(--charcoal);}
+
+.footer{text-align:center;padding:28px 0 0;font-size:11px;color:var(--taupe);
+  letter-spacing:1px;line-height:1.8;}
+
+@media(max-width:500px){
+  .intro h1{font-size:27px;}
+  .qcard{padding:24px 16px;}
+  .qtext{font-size:18px;}
+  .steps{gap:18px;}
+  .brow{gap:10px;}
+  .bico{width:38px;height:38px;font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-brand">Scrubbit</div>
+    <div class="hdr-sub" data-t="hdr_sub">Nordic Hair Advisor</div>
+  </div>
+  <div class="lang-wrap">
+    <button class="lbtn on" onclick="setLang('en')" id="lbtn-en">EN</button>
+    <button class="lbtn" onclick="setLang('sv')" id="lbtn-sv">SV</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- INTRO -->
+  <div class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="badge" data-t="intro_badge">Nordic Hair Advisor</div>
+      <h1 data-t="intro_h1">Find your perfect Scrubbit bar</h1>
+      <p class="sub" data-t="intro_sub">Nordic botanicals, elevated by biotechnology. Personalized recommendations in under 1 minute.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">5</div><span data-t="st1">Questions</span></div>
+        <div class="step"><div class="step-n">3</div><span data-t="st2">Recommendations</span></div>
+        <div class="step"><div class="step-n">1</div><span data-t="st3">Perfect routine</span></div>
+      </div>
+      <button class="btn-p" onclick="startQuiz()" data-t="cta">Find My Routine</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="s-quiz">
+    <div class="prog-wrap">
+      <div class="prog-lbl">
+        <span id="prog-txt"></span>
+        <span id="prog-n"></span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div class="qcard">
+      <div class="qnum" id="q-num"></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="qsub" id="q-sub"></div>
+      <div class="opts" id="q-opts"></div>
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevQ()" id="btn-back" data-t="back">← Back</button>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" data-t="next">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="s-result">
+    <div class="rhdr">
+      <div class="rbadge" data-t="res_badge">Your Scrubbit Match</div>
+      <h2 data-t="res_h2">Your personalised routine</h2>
+      <p data-t="res_sub">Based on your hair profile — Nordic botanicals &amp; biotechnology</p>
+    </div>
+    <div id="res-content"></div>
+    <div class="retake-w">
+      <button class="btn-rt" onclick="retake()" data-t="retake">← Retake Quiz</button>
+    </div>
+    <div class="footer">
+      <p>scrubbit.store &nbsp;·&nbsp; Nordic botanicals, elevated by biotechnology.</p>
+      <p style="margin-top:4px;font-size:10px;">Craft Your Joy</p>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ──────────────────────────────
+   TRANSLATIONS
+────────────────────────────── */
+const T = {
+  en:{
+    hdr_sub:'Nordic Hair Advisor',
+    intro_badge:'Nordic Hair Advisor',
+    intro_h1:'Discover your perfect hair routine',
+    intro_sub:'Nordic botanicals, elevated by biotechnology. Personalized recommendations in under 1 minute.',
+    st1:'Questions', st2:'Recommendations', st3:'Perfect routine',
+    cta:'Find My Routine',
+    back:'← Back', next:'Next →', see:'See My Results →',
+    res_badge:'Your Scrubbit Match',
+    res_h2:'Your personalised routine',
+    res_sub:'Based on your hair profile — Nordic botanicals & biotechnology',
+    retake:'← Retake Quiz',
+    t_daily:'✦  Your Daily Routine',
+    t_sec:'◎  Alternative Combination',
+    t_wk:'🌿  Weekly Hair Mask',
+    t_wk_why:'Why use this as a weekly treatment?',
+    t_wk_how:'How to use: After shampooing, apply generously to lengths and ends, leave 5–10 min, then rinse. Use 1–2 times weekly, depending on your hair\'s condition.',
+    lbl_s:'Shampoo Bar', lbl_c:'Conditioner Bar', lbl_w:'Conditioner Bar — used as a mask',
+    tip:'Why this combo',
+    t_why:'Why it works for you',
+    q_of:'of', q_lbl:'Question',
+  },
+  sv:{
+    hdr_sub:'Nordisk Hårexpert',
+    intro_badge:'Nordisk Hårexpert',
+    intro_h1:'Upptäck din perfekta hårvårdsrutin',
+    intro_sub:'Nordiska botaniska ingredienser, förhöjda av bioteknik. Personliga rekommendationer på under 1 minut.',
+    st1:'Frågor', st2:'Rekommendationer', st3:'Perfekt rutin',
+    cta:'Hitta Min Rutin',
+    back:'← Tillbaka', next:'Nästa →', see:'Se Mina Resultat →',
+    res_badge:'Din Scrubbit-matchning',
+    res_h2:'Din personliga rutin',
+    res_sub:'Baserat på din hårprofil — nordiska botaniska ingredienser & bioteknik',
+    retake:'← Gör om quizet',
+    t_daily:'✦  Din Dagliga Rutin',
+    t_sec:'◎  Alternativ Kombination',
+    t_wk:'🌿  Vecklig Hårmaskinering',
+    t_wk_why:'Varför använda detta som en vecklig behandling?',
+    t_wk_how:'Så här gör du: Applicera generöst på längder och toppar efter schamponering, låt verka 5–10 min, skölj sedan av. Använd 1–2 gånger i veckan beroende på hårets tillstånd.',
+    lbl_s:'Schampo-bar', lbl_c:'Balsam-bar', lbl_w:'Balsam-bar — används som mask',
+    tip:'Varför denna kombination',
+    t_why:'Varför det passar dig',
+    q_of:'av', q_lbl:'Fråga',
+  }
+};
+
+/* ──────────────────────────────
+   BAR DATA
+────────────────────────────── */
+const BARS = {
+  mp:{
+    name:'Morning Pear', emoji:'🍐', color:'#9B7A00',
+    subtitle:{en:'Lively & Radiant', sv:'Livfull & Strålande'},
+    desc_s:{
+      en:'Color that holds — wash after wash. Rice Berry Ferment lays a gentle toning layer with each lather, helping control brassiness over time. Nordic Lingonberry and Ferulic Acid shield your color from UV and oxidation. Phytic Acid quietly removes the mineral buildup in hard water — the invisible reason color turns brassy over time. Your tone, protected from rinse to dry.',
+      sv:'Färg som håller — tvätt efter tvätt. Rice Berry Ferment lägger ett varsamt toningsskikt med varje tvättning och neutraliserar gulning innan den uppstår. Nordic Lingonberry och Ferulic Acid skyddar din färg mot UV och oxidation. Phytic Acid tar varsamt bort mineraluppbyggnaden i hårt vatten — den osynliga anledningen till att färg gulnar med tiden. Din ton, skyddad från tvätt till torkning.'
+    },
+    desc_c:{
+      en:'The seal after the cleanse. Trehalose wraps each fiber in a heat-protective layer — so your color holds through blow-drying and styling without fading. Rice Vitamin (Inositol) locks pigment inside the strand and reinforces it from within. Nordic Lingonberry and Ferulic Acid carry the antioxidant protection through the final rinse. Your color, looking just-done for longer.',
+      sv:'Förseglingen efter rengöringen. Trehalos omsluter varje fiber i ett värmeskyddande lager — så din färg håller genom hårtorkning och styling utan att blekna. Rice Vitamin (Inositol) låser pigmentet inuti hårstrået och förstärker det inifrån. Nordic Lingonberry och Ferulic Acid bär det antioxidantskyddet genom den sista sköljningen. Din färg, nymålad längre.'
+    },
+    keys_s:{
+      en:['Color protection','Anti-brass','UV defense','Vibrant finish'],
+      sv:['Färgskydd','Anti-gulning','UV-försvar','Livfull lyster']
+    },
+    keys_c:{
+      en:['Color sealing','Heat protection','Fiber strength','Lasting softness'],
+      sv:['Färgförslutning','Värmeskydd','Fiberstyrka','Bestående mjukhet']
+    }
+  },
+  bv:{
+    name:'Bluebell Veil', emoji:'💙', color:'#3B4FC4',
+    subtitle:{en:'Airy & Fuller', sv:'Luftig & Fylligare'},
+    desc_s:{
+      en:'Less on the brush, more in your hands. Bluebell Veil starts at the root — where thinning begins long before you see it. Biotinyl-GHK Peptide strengthens each follicle\'s hold, while Encapsulated Caffeine delivers caffeine more effectively than traditional caffeine systems. Nordic Horsetail adds natural silica to thicken each strand from within. Volume that builds — wash after wash.',
+      sv:'Mindre i borsten, mer i händerna. Bluebell Veil börjar vid roten — där uttunning börjar länge innan du ser det. Biotinyl-GHK Peptide stärker varje follikels fäste, medan Encapsulated Caffeine aktiverar hårbotten med en stimulerande signal som vanligt koffein inte kan matcha. Nordic Fräken tillsätter naturlig kiselsyra för att förtjocka varje hårstrå inifrån. Volym som byggs upp — tvätt efter tvätt.'
+    },
+    desc_c:{
+      en:'Body you can feel, from root to tip. Biotinyl-GHK Peptide carries its strengthening work into the conditioning step — so the anti-shedding benefit builds with every wash, not just every shampoo. Vegan Keratin forms a light film on the hair surface, adding instant volume and bounce without heaviness. Pro-Vitamin B5 seals the result in and makes detangling effortless. Lighter hair, more lift, noticeably less breakage.',
+      sv:'Kropp du kan känna, från rot till topp. Biotinyl-GHK Peptide för sin stärkande verkan in i balsamssteget — så anti-hårfallsfördelen byggs upp vid varje tvätt, inte bara varje schamponering. Veganskt Keratin bildar en lätt film på hårytans yta och ger omedelbar volym och studs utan tyngd. Pro-Vitamin B5 låser in resultatet och gör utrednig enkel. Lättare hår, mer lyft, märkbart mindre brott.'
+    },
+    keys_s:{
+      en:['Shedding reduction','Scalp health','Follicle support','Root strength'],
+      sv:['Minskat hårfall','Hårbottenhälsa','Follikelstöd','Rotstyrka']
+    },
+    keys_c:{
+      en:['Visible volume','Strand strengthening','Frizz-free bounce','Lightweight conditioning'],
+      sv:['Synlig volym','Stärkt hårstrå','Fluff-fri volym','Lätt återfuktning']
+    }
+  },
+  rh:{
+    name:'Rosy Heliotrope', emoji:'🌸', color:'#9C3060',
+    subtitle:{en:'Comfort & Softness', sv:'Komfort & Mjukhet'},
+    desc_s:{
+      en:'A wash that gives back while it cleans. Fermented Moisture Shield begins sealing moisture from the very first rinse — so softness arrives before conditioning even starts. Nordic Linden Blossom has been calming and comforting skin for centuries; here it brings that same botanical care to the scalp. Betaine protects against dryness and heat. Hair that feels genuinely comfortable — not just clean.',
+      sv:'En tvätt som ger tillbaka medan den rengör. Fermented Moisture Shield börjar försluta fukt från allra första sköljningen — så mjukheten anländer redan innan balsam. Nordic Linden Blossom har lugnat och tröstat hud i århundraden; här ger den samma botaniska vård till hårbotten. Betain skyddar mot uttorkning och värme. Hår som känns genuint bekvämt — inte bara rent.'
+    },
+    desc_c:{
+      en:'This is where softness becomes something you keep. 72-Nutrient Moisture Complex mirrors your hair\'s own moisturizing blueprint — so the hydration feels natural, never heavy or coating. Nordic Linden Blossom adds its calming botanical finish. Fermented Moisture Shield seals everything in with a light smoothing layer that enhances shine. Shine, softness, and real comfort — every single day.',
+      sv:'Här förvandlas mjukhet till något du behåller. 72-Nutrient Moisture Complex speglar hårets egna fuktblueprint — så återfuktningen känns naturlig, aldrig tung eller beläggande. Nordic Linden Blossom tillsätter sin lugnande botaniska finish. Fermented Moisture Shield förseglar allt med ett lätt utjämnande lager som förstärker lystern. Lyster, mjukhet och äkta komfort — varje dag.'
+    },
+    keys_s:{
+      en:['Moisture sealing','Smooth finish','Frizz calming','Scalp comfort'],
+      sv:['Fuktförslutning','Slät finish','Fluffstillning','Hårbottenkomfort']
+    },
+    keys_c:{
+      en:['Deep hydration','Lightweight softness','All-day comfort','Natural shine'],
+      sv:['Djup återfuktning','Lätt mjukhet','Komfort hela dagen','Naturlig lyster']
+    }
+  },
+  cc:{
+    name:'Coconut Coast', emoji:'🏝', color:'#1A6B45',
+    subtitle:{en:'Nourish & Renew', sv:'Näring & Förnyelse'},
+    desc_s:{
+      en:'Repair from the inside out — and the outside in. L-Arginine helps rebuild strength from inside the damaged fiber. HydroAlgae™ — a dual complex of seaweed and Chlorella — coats and seals the cuticle from the outside, delivering amino acids and vitamins for structural recovery at the same time. Marine Kelp supports the scalp with minerals and gentle anti-inflammatory care. Recovery that starts at the root and works all the way through.',
+      sv:'Reparation inifrån ut — och utifrån in. L-Arginin tränger in i den skadade kortexen och återuppbygger den brutna keratinkedjan inifrån. HydroAlgae™ — ett dubbelt komplex av havsalger och Chlorella — belägger och försluter kutikelytan utifrån och levererar aminosyror och vitaminer för strukturell återhämtning samtidigt. Marine Kelp stöder hårbotten med mineraler och skonsam antiinflammatorisk vård. Återhämtning som börjar vid roten och arbetar hela vägen igenom.'
+    },
+    desc_c:{
+      en:'Seals the repair — then soothes everything after. HydroAlgae™ continues its dual marine work into the conditioning step, rebuilding the cuticle with seaweed and Chlorella-derived nutrients. Vegan Keratin fills any remaining gaps — smoothing frizz with a protective protein layer on the fiber surface. Calendula provides a calming, anti-inflammatory finish that lets scalp and hair settle after the repair. Even hair that\'s been through a lot leaves the shower feeling genuinely restored.',
+      sv:'Försluter reparationen — och lugnar allt efteråt. HydroAlgae™ fortsätter sitt dubbla marina arbete genom balsamssteget och återuppbygger kutikeln med havsalger och Chlorella-härledda näringsämnen. Marine Kelp bibehåller mineral- och fukoidinstödet. Veganskt Keratin fyller eventuella kvarvarande luckor — jämnar ut fluff och lägger ett skyddande proteinlager som förhindrar ytterligare brott. Calendula tillsätter den avslutande touchen: ett lugnande, antiinflammatoriskt lager som låter hårbotten och hår landa efter reparationsprocessen. Även hår som gått igenom mycket lämnar duschen med en känsla av äkta återupprättelse.'
+    },
+    keys_s:{
+      en:['Structural repair','Cuticle rebuilding','Moisture restoration','Breakage reduction'],
+      sv:['Strukturell reparation','Kutikelåteruppbyggnad','Fuktåterställning','Minskat hårbrott']
+    },
+    keys_c:{
+      en:['Cuticle sealing','Frizz smoothing','Softness & shine','Soothing comfort'],
+      sv:['Kutikelförslutning','Fluffutjämning','Mjukhet & lyster','Lugnande komfort']
+    }
+  },
+  ga:{
+    name:'Gardenia Arbor', emoji:'🌿', color:'#2A5E22',
+    subtitle:{en:'Balanced & Fresh', sv:'Balanserad & Fräsch'},
+    desc_s:{
+      en:'A reset your scalp has been waiting for. MicroMul EGCG™ uses microemulsion technology to deliver Green Tea antioxidants deeper into the scalp, helping neutralize buildup and environmental stress. Willow Bark and Zinc PCA rebalance excess oil without over-drying, while Scalp Prebiotic supports the microbiome your scalp needs to recover. Not just cleaner. Actually reset.',
+      sv:'En återstart din hårbotten har väntat på. MicroMul EGCG™ använder mikroemulsionsteknologi för att föra Green Tea Extract djupt in i hårbotten — längre än vanliga formler når — neutraliserar fria radikaler och kemiska rester med antioxidantkraft ungefär 30× den hos Vitamin C. Willow Bark löser upp den produktuppbyggnad som tyst ansamlas över tid. Zink PCA reglerar talgproduktionen och återbalanserar hårbottenmiljön, förhindrar både oljighet och uttorkning som ofta följer en övergång till naturlig vård. Scalp Prebiotic fäster vid din hårbotten och ditt hår även genom sköljningen — matar de goda bakterierna ditt mikrobiom behöver för att verkligen återhämta sig. Inte bara renare. Faktiskt återstartat.'
+    },
+    desc_c:{
+      en:'The restore that follows the reset. MicroMul EGCG™ keeps working through the conditioning step, maintaining scalp protection as the cleanser rinses away. Pine Bark helps support a healthier follicle environment after the deep cleanse. Pro-Vitamin B5 penetrates the hair cortex to restore moisture and flexibility. The comfort your scalp genuinely needs after a full reset.',
+      sv:'Återhämtningen som följer återstarten. MicroMul EGCG™ fortsätter arbeta genom balsamssteget — upprätthåller hårbottens skydd medan rengöringsmedlet sköljs bort, utan att lämna ett glapp. Pine Bark tillför OPC-proantocyanidiner som samverkar med EGCG och stöder mikrocirkulationen vid hårbotten, hjälper follikelmiljön att återgå till balans. White Tea tillsätter ett sista, milt antioxidantlager. Pro-Vitamin B5 avslutar steget med att tränga in i hårkortexen för att återställa fukt och flexibilitet — den komfort ditt hår genuint behöver efter en djuprengöring.'
+    },
+    keys_s:{
+      en:['Scalp detox','Sebum balance','Microbiome support','Deep cleanse'],
+      sv:['Hårbotten-detox','Sebumbalans','Mikrobiomsupport','Djuprengöring']
+    },
+    keys_c:{
+      en:['Balanced scalp','Antioxidant finish','Lightweight moisture','Post-detox comfort'],
+      sv:['Balanserad hårbotten','Antioxidant-finish','Lätt återfuktning','Komfort efter detox']
+    }
+  },
+  bb:{
+    name:'Bare Bloom', emoji:'🤍', color:'#4A4A4A',
+    subtitle:{en:'Pure & Gentle', sv:'Ren & Skonsam'},
+    desc_s:{
+      en:'For the scalp that needs to feel safe. Zero fragrance. Zero EU-listed allergens. Beta-Glucan — at a therapeutic 70% concentration — actively rebuilds the skin barrier, calms reactivity, and reduces moisture loss. Colloidal Oatmeal is clinically recognized in both EU and FDA guidelines for sensitive skin, delivering trusted soothing with every wash. Pure Bisabolol soothes at the cellular level. Four actives, one purpose: a calm scalp that can finally stay that way.',
+      sv:'För hårbotten som behöver känna sig trygg. Utan parfym. Utan EU-listade allergener. Varje ingrediens vald lika mycket för vad den inte gör som för vad den gör. Beta-Glukan — i terapeutisk koncentration på 70% — återuppbygger aktivt den skadade hudbarriären, lugnar reaktivitet och minskar fuktförlust. Colloidal Oatmeal tillför avenanthramider — havreföreningarna som erkänts av både FDA och EU som riktmärkesverksamma ämnen för känslig hud — ger kliniskt betrodd lindring vid varje tvätt. Pure Bisabolol (EU 2023/1545 verifierad, allergenfri) lugnar på cellulär nivå och hjälper varje aktiv att absorberas mer effektivt. Allantoin förnyar varsamt hårbottenceller, lugnar mikroirritationer och minskar fjällning. Fyra aktiva ämnen, ett syfte: en lugn hårbotten som äntligen kan förbli det.'
+    },
+    desc_c:{
+      en:'Gentle all the way through — scalp to tip, no fragrance, no harsh actives. Beta-Glucan continues its barrier repair from the shampoo step, reinforcing the scalp\'s protective layer during conditioning. Pro-Vitamin B5 penetrates the hair cortex to restore moisture and flexibility — fragrance-free conditioning that actually strengthens the fiber. Plant Sterols mirror the scalp\'s own natural lipids, reinforcing the lipid barrier from outside. Your scalp stays calm, protected, and genuinely comfortable.',
+      sv:'Skonsamt hela vägen — från hårbotten till topp, utan parfym och utan aggressiva aktiva ämnen. Beta-Glukan fortsätter sitt barriärreparationsarbete från schamposteg och förstärker hårbottens skyddande lager under conditioning. Colloidal Oatmeal fortsätter leverera avenanthramider för att minska rodnad och obehag, även genom sköljningen. Pro-Vitamin B5 tränger in i hårkortexen för att återställa fukt och flexibilitet — parfymfri conditioning som faktiskt stärker fibern. Plant Sterols speglar hårbottens egna naturliga lipider och förstärker lipidbarriären utifrån och stöder hälsosamma mikrobiomsförhållanden. Din hårbotten förblir lugn, skyddad och genuint bekväm.'
+    },
+    keys_s:{
+      en:['Barrier repair','Itch & redness relief','Fragrance-free','Sensitive scalp care'],
+      sv:['Barriärreparation','Klåda- & rodnadslindring','Parfymfri','Känslig hårbottenvård']
+    },
+    keys_c:{
+      en:['Scalp barrier support','Gentle moisture','Lipid reinforcement','Calm scalp feeling'],
+      sv:['Hårbottensbarriärstöd','Skonsam återfuktning','Lipidförstärkning','Lugn hårbotten']
+    }
+  }
+};
+
+/* ──────────────────────────────
+   QUESTIONS
+────────────────────────────── */
+const QS = [
+  {
+    text:{en:'What is your hair history?',sv:'Vad är din hårhistorik?'},
+    sub:{en:'Choose what best describes your hair right now.',sv:'Välj vad som bäst beskriver ditt hår just nu.'},
+    opts:[
+      {e:'🎨',en:['Color-treated','Dyed, highlighted or toned'],sv:['Färgat hår','Färgat, slingor eller tonning']},
+      {e:'💎',en:['Bleached','Lightened, platinum blonde or multiple colour sessions'],sv:['Blektat','Ljust, platinaблонд eller upprepade blekningar']},
+      {e:'⚗️',en:['Permed or chemically treated','Permed, relaxed or keratin-treated'],sv:['Permanent eller kemiskt behandlat','Permanent, uträtad eller keratinbehandlad']},
+      {e:'🔥',en:['Heat-styled regularly','Blow-dry, straightener or curling iron most days'],sv:['Regelbundet värmebehandlat','Hårtork, plattång eller locktång de flesta dagar']},
+      {e:'🌿',en:['Natural & untreated','No chemical or heat treatments'],sv:['Naturligt & obehandlat','Inga kemiska eller värmebehandlingar']},
+    ]
+  },
+  {
+    text:{en:'What is your main hair concern?',sv:'Vad är ditt viktigaste hårproblem?'},
+    sub:{en:'Pick your single biggest concern.',sv:'Välj ditt enskilt störst problem.'},
+    opts:[
+      {e:'✨',en:['Color fading & brassiness','Keeping color vibrant and true-to-tone'],sv:['Bleknad färg & gulning','Hålla färgen levande och trogen sin nyans']},
+      {e:'💇',en:['Hair loss & flat volume','Thinning, shedding or lack of lift'],sv:['Hårfall & platt volym','Uttunning, hårfall eller brist på lyft']},
+      {e:'💧',en:['Dryness & frizz','Needing moisture, smoothness or frizz control'],sv:['Torrhet & fluff','Behöver fukt, silkighet eller fluffkontroll']},
+      {e:'🔧',en:['Damage & breakage','Brittle, over-processed or severely weakened hair'],sv:['Skadat & brutet hår','Sprött, överproceserat eller svårt försvagat hår']},
+      {e:'🌱',en:['Oily scalp or buildup','Heavy scalp, residue or transitioning from regular shampoo'],sv:['Oljig hårbotten eller uppbyggnad','Tung hårbotten, rester eller övergång från vanlig schampo']},
+      {e:'🤍',en:['Sensitive scalp','Reactivity, itching, redness or fragrance sensitivity'],sv:['Känslig hårbotten','Reaktivitet, klåda, rodnad eller parfymkänslighet']},
+      {e:'🌿',en:['General maintenance','My hair is healthy — I just want to keep it that way'],sv:['Allmänt underhåll','Mitt hår är friskt — jag vill bara hålla det så']},
+    ]
+  },
+  {
+    text:{en:'How damaged is your hair right now?',sv:'Hur skadat är ditt hår just nu?'},
+    sub:{en:'Be honest — this calibrates the repair level we recommend.',sv:'Var ärlig — detta kalibrerar den reparationsnivå vi rekommenderar.'},
+    opts:[
+      {e:'😊',en:['Healthy or mildly stressed','Minimal dryness or breakage'],sv:['Friskt eller lindrigt stressat','Minimal torrhet eller brottning']},
+      {e:'😐',en:['Moderately damaged','Noticeable dryness, frizz or occasional breakage'],sv:['Måttligt skadat','Märkbar torrhet, fluff eller ibland brottning']},
+      {e:'😟',en:['Severely damaged','Frequent breakage, bleaching history or split ends throughout'],sv:['Allvarligt skadat','Frekvent brottning, blekningshistorik eller klyvspisar i hela håret']},
+    ]
+  },
+  {
+    text:{en:'What is your natural hair texture?',sv:'Vad är din naturliga hårstruktur?'},
+    sub:{en:'Before any heat or styling — your hair at its most natural.',sv:'Innan värme eller styling — ditt hår i sitt mest naturliga tillstånd.'},
+    opts:[
+      {e:'〰️',en:['Fine & straight','Naturally straight, tends to go flat'],sv:['Fint & rakt','Naturligt rakt, tenderar att bli platt']},
+      {e:'🌊',en:['Medium / normal texture','Normal thickness, slight natural wave or straight'],sv:['Medium / normal struktur','Normal tjocklek, svag naturlig vågighet eller rakt']},
+      {e:'🦁',en:['Thick & coarse','Naturally full and dense'],sv:['Tjockt & grovt','Naturligt fylligt och tätt']},
+      {e:'〜',en:['Wavy','Natural S-wave, beachy or undefined waves'],sv:['Vågigt','Naturlig S-våg, strandvåg eller odefinerade vågor']},
+      {e:'🌀',en:['Curly or coily','Defined curls, ringlets or tight coils'],sv:['Lockigt eller ringlat','Definierade lockar, ringlar eller täta spiraler']},
+    ]
+  },
+  {
+    text:{en:'One last thing — your routine',sv:'En sista sak — din rutin'},
+    sub:{en:'Choose the option that fits you most.',sv:'Välj det alternativ som passar dig bäst.'},
+    opts:[
+      {e:'🏃',en:['Active lifestyle','Gym, swimming or outdoor sport regularly'],sv:['Aktiv livsstil','Gym, simning eller utomhussport regelbundet']},
+      {e:'🚿',en:['I wash my hair daily','Daily washing is part of my routine'],sv:['Jag tvättar håret dagligen','Daglig tvätt är en del av min rutin']},
+      {e:'💆',en:['I love hair rituals','Weekly masks, treatments and self-care'],sv:['Jag älskar hårritualer','Veckliga masker, behandlingar och egenvård']},
+      {e:'🌬️',en:['Fragrance-sensitive','I avoid scented products or have allergies'],sv:['Parfymkänslig','Jag undviker doftande produkter eller har allergier']},
+    ]
+  }
+];
+
+/* ──────────────────────────────
+   STATE
+────────────────────────────── */
+let lang = 'en';
+let curQ  = 0;
+let ans   = [null,null,null,null,null];
+
+/* ──────────────────────────────
+   LANGUAGE
+────────────────────────────── */
+function setLang(l) {
+  lang = l;
+  document.getElementById('lbtn-en').classList.toggle('on', l==='en');
+  document.getElementById('lbtn-sv').classList.toggle('on', l==='sv');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const k = el.getAttribute('data-t');
+    if (T[l][k] !== undefined) el.textContent = T[l][k];
+  });
+  if (document.getElementById('s-quiz').classList.contains('on')) renderQ();
+  if (document.getElementById('s-result').classList.contains('on')) renderResult(calcResult());
+}
+
+/* ──────────────────────────────
+   QUIZ
+────────────────────────────── */
+function startQuiz() {
+  curQ = 0; ans = [null,null,null,null,null];
+  showS('quiz'); renderQ();
+}
+
+function renderQ() {
+  const q = QS[curQ];
+  const tot = QS.length;
+  document.getElementById('prog-fill').style.width = (curQ/tot*100)+'%';
+  document.getElementById('prog-txt').textContent =
+    T[lang].q_lbl+' '+(curQ+1)+' '+T[lang].q_of+' '+tot;
+  document.getElementById('q-num').textContent =
+    T[lang].q_lbl.toUpperCase()+' '+String(curQ+1).padStart(2,'0');
+  document.getElementById('q-text').textContent = q.text[lang];
+  document.getElementById('q-sub').textContent  = q.sub[lang];
+
+  const c = document.getElementById('q-opts');
+  c.innerHTML = '';
+  q.opts.forEach((o,i) => {
+    const [t,d] = o[lang];
+    const b = document.createElement('button');
+    b.className = 'opt' + (ans[curQ]===i?' sel':'');
+    b.innerHTML = `<div class="opt-em">${o.e}</div>
+      <div class="opt-body"><div class="opt-t">${t}</div><div class="opt-d">${d}</div></div>`;
+    b.onclick = () => pick(i);
+    c.appendChild(b);
+  });
+
+  document.getElementById('btn-back').style.visibility = curQ===0?'hidden':'visible';
+  updNext();
+}
+
+function pick(i) {
+  ans[curQ] = i;
+  document.querySelectorAll('.opt').forEach((b,idx) => b.classList.toggle('sel',idx===i));
+  updNext();
+}
+
+function updNext() {
+  const btn = document.getElementById('btn-next');
+  const last = curQ===QS.length-1;
+  btn.classList.toggle('on', ans[curQ]!==null);
+  btn.setAttribute('data-t', last?'see':'next');
+  btn.textContent = last ? T[lang].see : T[lang].next;
+}
+
+function nextQ() {
+  if (ans[curQ]===null) return;
+  if (curQ < QS.length-1) { curQ++; renderQ(); }
+  else showResult();
+}
+
+function prevQ() {
+  if (curQ>0) { curQ--; renderQ(); }
+}
+
+/* ──────────────────────────────
+   WHY NOTE DATA
+────────────────────────────── */
+// Returns the primary driver from user answers — same priority order as calcResult()
+function getPrimaryDriver() {
+  const [q1,q2,q3,q4,q5] = ans;
+  const isChem=q1===2;
+  const cColor=q2===0,cVolume=q2===1,cFrizz=q2===2,cDamage=q2===3,cScalp=q2===4,cSensitive=q2===5;
+  const severeD=q3===2,modD=q3>=1,wavyCurly=q4>=3;
+  const isActive=q5===0,isFragSens=q5===3;
+  if (cSensitive||isFragSens)              return 'sensitive';
+  if (cScalp||isActive)                    return 'scalp';
+  if (severeD||cDamage||(isChem&&modD))    return 'damage';
+  if (cColor||q1===0||q1===1)              return 'color';
+  if (cVolume)                             return 'volume';
+  if (cFrizz||wavyCurly)                   return 'frizz';
+  return 'default';
+}
+
+// Why Note copy — subject = user's answers, never repeats bar name
+const WHY_NOTES = {
+  en:{
+    sensitive:'Sensitivity appears to be the primary concern from your answers. This formula removes fragrance and unnecessary stimulation, allowing your scalp barrier to recover more comfortably.',
+    scalp:'Your answers suggest excess oil or buildup is the main concern. This formula focuses on resetting the scalp environment before those issues affect hair quality.',
+    damage:'Your responses indicate significant structural stress. This combination works in two directions — inside the fiber and at the cuticle level — to address the root cause of that damage.',
+    color:'Color-treated hair loses vibrancy with every wash. Your answers suggest preserving tone and shine is a priority, making this your strongest daily match.',
+    volume:'Your answers point to a need for more lift and density at the root. This formula targets the follicle anchoring zone — where visible thinning typically begins.',
+    frizz:'Your answers suggest moisture retention and smoothness are the main priorities. This formula focuses on sealing the cuticle to prevent the moisture loss that causes frizz.',
+    default:'Your answers suggest hair in good overall condition that benefits from consistent daily nourishment. This is your most balanced daily match.',
+  },
+  sv:{
+    sensitive:'Känslighet verkar vara den primära oron utifrån dina svar. Formeln tar bort parfym och onödig stimulering, vilket låter hårbottensbarriären återhämta sig mer bekvämt.',
+    scalp:'Dina svar tyder på att överskott av talg eller uppbyggnad är det viktigaste problemet. Formeln fokuserar på att återstarta hårbottenmiljön innan dessa problem påverkar hårkvaliteten.',
+    damage:'Dina svar indikerar betydande strukturell stress. Kombinationen arbetar i två riktningar — inuti fibern och på kutikellagernivå — för att ta itu med grundorsaken till skadan.',
+    color:'Färgat hår förlorar livfullhet vid varje tvätt. Dina svar tyder på att bevara ton och lyster är en prioritet — detta är din starkaste dagliga matchning.',
+    volume:'Dina svar pekar på behov av mer lyft och densitet vid roten. Formeln riktar sig mot follikelförankringszonen — där synlig uttunning vanligtvis börjar.',
+    frizz:'Dina svar tyder på att fuktretention och silkighet är de viktigaste prioriteterna. Formeln fokuserar på att försluta kutikeln för att förhindra fuktförlusten som orsakar fluff.',
+    default:'Dina svar tyder på hår i gott allmänt skick som gynnas av konsekvent daglig näring. Detta är din mest balanserade dagliga matchning.',
+  }
+};
+
+// Alt combo notes — keyed by ss+'_'+sc — 1 complementary sentence per combo
+const ALT_NOTES = {
+  en:{
+    bb_bb:'A fragrance-free combination focused entirely on scalp comfort and barrier recovery — no fragrance at either step.',
+    bb_rh:'Rosy Heliotrope adds lightweight hydration and everyday softness while keeping the shampoo step gentle and fragrance-free.',
+    ga_rh:'Rosy Heliotrope complements Gardenia Arbor by adding lightweight hydration and softness while maintaining scalp balance.',
+    cc_cc:'Maximises structural repair at both steps — the most intensive recovery combination in the range.',
+    rh_cc:'Coconut Coast adds intensive repair at the conditioning step while Rosy Heliotrope keeps daily cleansing gentle and comfortable.',
+    mp_mp:'A complete color-protection routine — both shampoo and conditioner focused on preserving vibrancy and tone.',
+    mp_cc:'Coconut Coast adds intensive repair support while Morning Pear keeps the shampoo step focused on color protection.',
+    bv_mp:'Morning Pear supports color longevity at the conditioning step while Bluebell Veil addresses volume and shedding at the root.',
+    bv_rh:'Rosy Heliotrope adds everyday moisture and smoothness to complement Bluebell Veil\'s volume and anti-shedding focus.',
+    rh_rh:'A gentle all-round combination focused on everyday moisture, balance, and softness.',
+  },
+  sv:{
+    bb_bb:'En parfymfri kombination fokuserad helt på hårbottenkomfort och barriäråterhämtning — utan parfym i något av stegen.',
+    bb_rh:'Rosy Heliotrope tillsätter lätt återfuktning och vardaglig mjukhet och håller samtidigt schamposteg skonsamt och parfymfritt.',
+    ga_rh:'Rosy Heliotrope kompletterar Gardenia Arbor med lätt återfuktning och mjukhet, och upprätthåller hårbottens balans.',
+    cc_cc:'Maximerar strukturell reparation i båda steg — den mest intensiva återhämtningskombinationen i sortimentet.',
+    rh_cc:'Coconut Coast tillsätter intensiv reparation i balsamsteget medan Rosy Heliotrope håller daglig rengöring skonsam och bekväm.',
+    mp_mp:'En komplett färgskyddsrutin — både schampo och balsam fokuserade på att bevara intensitet och ton.',
+    mp_cc:'Coconut Coast tillsätter intensivt reparationsstöd medan Morning Pear håller schamposteg fokuserat på färgskydd.',
+    bv_mp:'Morning Pear stöder färglängden i balsamsteget medan Bluebell Veil tar itu med volym och hårfall vid roten.',
+    bv_rh:'Rosy Heliotrope tillsätter vardaglig fukt och silkighet för att komplettera Bluebell Veils fokus på volym och anti-hårfall.',
+    rh_rh:'En skonsam helhetsrutin fokuserad på vardaglig fukt, balans och mjukhet.',
+  }
+};
+
+const WK_NOTES = {
+  en:{
+    mp:'The color-protective actives in Morning Pear — Ferulic Acid and Nordic Lingonberry — penetrate more deeply with extended contact time. A weekly mask allows the antioxidant layer to build more fully, giving your color better protection between washes.',
+    bv:'Biotinyl-GHK Peptide benefits from longer contact time on the scalp. A weekly mask allows the formula more time to support the follicle environment, helping strengthen the anti-shedding effect over time.',
+    rh:'The 72-Nutrient Moisture Complex aligns most fully with your hair\'s moisture pattern when it has time to settle in. A weekly mask lets the formula hydrate beyond the surface — the difference between softness that rinses off and softness that stays.',
+    cc:'Repair takes time. L-Arginine works most effectively when it can remain on the hair rather than pass quickly through a rinse. A weekly Coconut Coast mask gives damaged fibers more time to recover — and HydroAlgae™ more time to rebuild the cuticle.',
+    ga:'Scalp Prebiotic and MicroMul EGCG™ both benefit from extended contact. A weekly mask gives the microbiome support more time to reach the scalp, and allows the antioxidant layer to settle in fully after a deep cleanse.',
+    bb:'Beta-Glucan rebuilds the skin barrier most effectively when it can work without interruption. A weekly Bare Bloom mask gives the barrier actives more time to reinforce and calm — especially useful after weeks of environmental stress or product buildup.'
+  },
+  sv:{
+    mp:'De färgskyddande ämnena i Morning Pear — Ferulic Acid och Nordic Lingonberry — tränger djupare in med längre kontakttid. En vecklig mask låter antioxidantlagret byggas upp mer fullständigt och ger din färg bättre skydd mellan tvättarna.',
+    bv:'Biotinyl-GHK Peptide stärker hårsäckarna mest effektivt när det har tid att arbeta bortom en sköljning. En vecklig mask låter peptiden nå djupare in i hårbotten och bygger den anti-hårfallseffekt som daglig användning ensam inte kan leverera fullt ut.',
+    rh:'72-Nutrient Moisture Complex anpassar sig bäst till hårets egna fuktmönster när det får tid att slå sig till ro. En vecklig mask låter formeln återfukta bortom ytan — skillnaden mellan mjukhet som sköljs bort och mjukhet som stannar kvar.',
+    cc:'Reparation tar tid. L-Arginin fungerar mest effektivt när det kan stanna kvar på håret snarare än passera snabbt genom en sköljning. En vecklig Coconut Coast-mask ger skadade fibrer mer tid att återhämta sig — och HydroAlgae™ mer tid att återuppbygga kutikeln.',
+    ga:'Scalp Prebiotic och MicroMul EGCG™ drar båda nytta av längre kontakttid. En vecklig mask ger mikrobiomsupporten mer tid att nå hårbotten och låter antioxidantlagret stabilisera sig fullt ut efter en djuprengöring.',
+    bb:'Beta-Glukan återuppbygger hudbarriären mest effektivt när den kan arbeta utan avbrott. En vecklig Bare Bloom-mask ger barriärämnena mer tid att förstärka och lugna — särskilt värdefullt efter veckor av miljöpåfrestningar eller produktuppbyggnad.'
+  }
+};
+
+/* ──────────────────────────────
+   RECOMMENDATION LOGIC
+────────────────────────────── */
+function calcResult() {
+  const [q1,q2,q3,q4,q5] = ans;
+
+  const isColor      = q1===0;
+  const isBleached   = q1===1;
+  const isChem       = q1===2;
+  const cColor       = q2===0;
+  const cVolume      = q2===1;
+  const cFrizz       = q2===2;
+  const cDamage      = q2===3;
+  const cScalp       = q2===4;
+  const cSensitive   = q2===5;
+  const severeD      = q3===2;
+  const modD         = q3>=1;
+  const wavyCurly    = q4>=3;
+  const isActive     = q5===0;
+  const isFragSens   = q5===3;
+
+  let ds,dc,ss,sc,wk,note_en,note_sv;
+
+  // 1a. Fragrance-sensitive → Bare Bloom only, no exceptions, no alternatives
+  if (isFragSens) {
+    ds='bb'; dc='bb'; ss='bb'; sc='bb'; wk='bb';
+  }
+  // 1b. Sensitive scalp (not fragrance) → Bare Bloom leads
+  else if (cSensitive) {
+    if (isColor || cColor) {
+      ds='bb'; dc='mp'; ss='bb'; sc='bb'; wk='cc';
+      note_en='Your answers flagged both sensitivity and color-treated hair. Bare Bloom handles the scalp gently at the cleanse step — Morning Pear protects your color at the condition step.';
+      note_sv='Dina svar flaggade både känslighet och färgat hår. Bare Bloom hanterar hårbotten varsamt i schamposteg — Morning Pear skyddar din färg i balsamsteget.';
+    } else {
+      ds='bb'; dc='bb'; ss='bb'; sc='rh'; wk=severeD?'cc':'rh';
+    }
+  }
+  // 2. Active lifestyle / oily scalp → Gardenia Arbor leads
+  else if (cScalp || isActive) {
+    ds='ga'; dc='ga'; ss='ga'; sc='rh'; wk='ga';
+  }
+  // 3. Severe damage or damage concern
+  else if (severeD || cDamage || (isChem && modD) || (isBleached && cDamage)) {
+    if (isColor || cColor) {
+      ds='mp'; dc='cc'; ss='cc'; sc='cc'; wk='cc';
+      note_en='Your answers suggest both color and structural damage are a concern. Morning Pear handles color protection at the shampoo step — Coconut Coast delivers structural repair at the condition step.';
+      note_sv='Dina svar tyder på att både färg och strukturskada är en oro. Morning Pear hanterar färgskydd i schamposteg — Coconut Coast levererar strukturell reparation i balsamsteget.';
+    } else {
+      ds='cc'; dc='cc'; ss='rh'; sc='cc'; wk='cc';
+    }
+  }
+  // 4. Color concern or color history (incl. bleached + color fade concern)
+  else if (cColor || isColor || (isBleached && cColor)) {
+    if (wavyCurly && modD) {
+      ds='mp'; dc='cc'; ss='mp'; sc='mp'; wk='cc';
+      note_en='Your color-treated, wavy hair shows moderate damage. Morning Pear shields the color at the shampoo step — Coconut Coast addresses frizz and repair at the condition step.';
+      note_sv='Ditt färgade, vågiga hår visar måttlig skada. Morning Pear skyddar färgen i schamposteg — Coconut Coast hanterar fluff och reparation i balsamsteget.';
+    } else if (wavyCurly) {
+      ds='mp'; dc='mp'; ss='mp'; sc='cc'; wk='cc';
+    } else {
+      ds='mp'; dc='mp'; ss='bv'; sc='mp'; wk=modD?'cc':'rh';
+    }
+  }
+  // 5. Volume / anti-shedding
+  else if (cVolume) {
+    ds='bv'; dc='bv'; ss='bv'; sc='rh'; wk=modD?'cc':'ga';
+  }
+  // 6. Frizz / dryness (no color, no severe damage)
+  else if (cFrizz || wavyCurly) {
+    if (modD) {
+      ds='cc'; dc='cc'; ss='rh'; sc='cc'; wk='cc';
+    } else {
+      ds='cc'; dc='cc'; ss='rh'; sc='rh'; wk='rh';
+    }
+  }
+  // 7. Default — Normal hair → Rosy Heliotrope
+  else {
+    ds='rh'; dc='rh'; ss='bv'; sc='rh'; wk=modD?'cc':'ga';
+  }
+
+  // Bleached hair: Coconut Coast guaranteed as weekly (damage booster — Q2 drives daily)
+  if (isBleached && wk !== 'cc') wk = 'cc';
+
+  return {ds,dc,ss,sc,wk,note_en,note_sv};
+}
+
+/* ──────────────────────────────
+   RENDER RESULT
+────────────────────────────── */
+function showResult() {
+  showS('result');
+  renderResult(calcResult());
+}
+
+function renderResult(r) {
+  const L = lang;
+  const {ds,dc,ss,sc,wk,note_en,note_sv} = r;
+  const note = L==='en' ? note_en : note_sv;
+  const crossDaily = ds!==dc;
+  const diffSec = (ss!==ds)||(sc!==dc);
+
+  // Cross-bar note serves as why note (already user-framed); else use primary driver note
+  const whyText = (crossDaily && note) ? note : WHY_NOTES[L][getPrimaryDriver()];
+
+  let h = '';
+  h += mkTier('daily', T[L].t_daily, [
+    brow(ds, T[L].lbl_s, L),
+    brow(dc, T[L].lbl_c, L)
+  ], whyBox(whyText, T[L].t_why));
+
+  if (diffSec) {
+    const altKey = ss + '_' + sc;
+    const altText = ALT_NOTES[L][altKey] || '';
+    const sRow = (ss===ds) ? brow_compact(ss, T[L].lbl_s, L) : brow(ss, T[L].lbl_s, L);
+    const cRow = (sc===dc) ? brow_compact(sc, T[L].lbl_c, L) : brow(sc, T[L].lbl_c, L);
+    h += mkTier('sec', T[L].t_sec, [sRow, cRow], altText ? `<div class="cnote">${altText}</div>` : '');
+  }
+
+  const wkSeen = (wk === dc) || (wk === sc);
+  const wkRow = wkSeen ? brow_compact(wk, T[L].lbl_w, L) : brow(wk, T[L].lbl_w, L);
+  const wkNote = `<div class="why-note"><div class="why-lbl">${T[L].t_wk_why}</div>${WK_NOTES[L][wk]}</div>`;
+  h += mkTier('wk', T[L].t_wk, [wkRow], wkNote + `<div class="wk-how">${T[L].t_wk_how}</div>`);
+
+  document.getElementById('res-content').innerHTML = h;
+}
+
+function brow(id, lbl, L) {
+  const b = BARS[id];
+  const isS = (lbl === T[L].lbl_s);
+  const desc = isS ? b.desc_s[L] : b.desc_c[L];
+  const keys = (isS ? b.keys_s[L] : b.keys_c[L]).map(k =>
+    `<span class="bkey" style="color:${b.color};border-color:${b.color}30;background:${b.color}12">${k}</span>`
+  ).join('');
+  return `<div class="brow">
+    <div class="bico" style="background:${b.color}18"><span>${b.emoji}</span></div>
+    <div class="binfo">
+      <div class="btype">${lbl}</div>
+      <div class="bname" style="color:${b.color}">${b.name}</div>
+      <div class="bsubt">${b.subtitle[L]}</div>
+      <div class="bdesc">${desc}</div>
+      <div class="bkeys">${keys}</div>
+    </div>
+  </div>`;
+}
+
+function brow_compact(id, lbl, L) {
+  const b = BARS[id];
+  const isS = (lbl === T[L].lbl_s);
+  const keys = (isS ? b.keys_s[L] : b.keys_c[L]).map(k =>
+    `<span class="bkey" style="color:${b.color};border-color:${b.color}30;background:${b.color}12">${k}</span>`
+  ).join('');
+  const sameNote = L==='en'
+    ? '↑ Same formula — full details in Your Daily Routine above'
+    : '↑ Samma formel — fullständiga detaljer i Din Dagliga Rutin ovan';
+  return `<div class="brow">
+    <div class="bico" style="background:${b.color}18"><span>${b.emoji}</span></div>
+    <div class="binfo">
+      <div class="btype">${lbl}</div>
+      <div class="bname" style="color:${b.color}">${b.name}</div>
+      <div class="bsubt">${b.subtitle[L]}</div>
+      <div class="bkeys">${keys}</div>
+      <div class="bsame">${sameNote}</div>
+    </div>
+  </div>`;
+}
+
+function cnote(txt, lbl) {
+  return `<div class="cnote"><strong>${lbl}:</strong> ${txt}</div>`;
+}
+
+function whyBox(txt, lbl) {
+  return `<div class="why-note"><div class="why-lbl">${lbl}</div>${txt}</div>`;
+}
+
+function mkTier(cls, title, rows, extra) {
+  return `<div class="tier">
+    <div class="tier-hdr t-${cls}">${title}</div>
+    <div class="tier-body">${rows.join('')}${extra}</div>
+  </div>`;
+}
+
+function retake() {
+  ans=[null,null,null,null,null]; curQ=0; showS('intro');
+}
+
+function showS(n) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s-'+n).classList.add('on');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
