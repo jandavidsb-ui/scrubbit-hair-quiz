@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCRUBBIT — Active Ingredient Formula Sheet v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#F7F7F5;color:#1a1a1a;font-size:13px}
+/* HEADER */
+.site-hdr{background:#1A1A2E;color:#fff;padding:18px 28px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hdr-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.hdr-title{font-size:16px;font-weight:700;letter-spacing:.1em}
+.hdr-sub{font-size:11px;color:#9CA3AF}
+.hdr-ver{font-size:10px;background:#374151;padding:2px 10px;border-radius:20px;color:#D1D5DB;margin-left:auto;white-space:nowrap}
+/* SUMMARY STRIP */
+.sum-strip{background:#2D3748;padding:12px 28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;overflow-x:auto}
+.sum-lbl{font-size:10px;color:#9CA3AF;letter-spacing:.08em;font-weight:600;text-transform:uppercase;white-space:nowrap}
+.s-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 13px;min-width:110px}
+.s-name{font-size:10px;color:#9CA3AF;font-weight:500}
+.s-val{font-size:14px;font-weight:700;color:#fff;margin-top:1px;font-variant-numeric:tabular-nums}
+.s-lbl{font-size:9px;color:#6B7280}
+/* MAIN */
+.main{padding:20px 28px;max-width:1300px;margin:0 auto}
+/* BAR SECTION */
+.bar{margin-bottom:28px;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.bar-hdr{padding:15px 20px;color:#fff;display:flex;align-items:center;gap:12px}
+.bar-emoji{font-size:22px;flex-shrink:0}
+.bar-name{font-size:14px;font-weight:700;letter-spacing:.03em}
+.bar-sub{font-size:11px;opacity:.8;margin-top:2px}
+.lock-badge{margin-left:auto;font-size:10px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+/* SUB HEADERS */
+.sub-hdr{padding:8px 20px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#fff}
+/* TABLE */
+.tbl-wrap{background:#fff;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th{padding:8px 11px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.06em;color:#6B7280;text-transform:uppercase;border-bottom:1px solid #E5E7EB;background:#FAFAFA;white-space:nowrap}
+td{padding:10px 11px;border-bottom:1px solid #F3F4F6;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,0,0,.015)}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.badge-biotech{background:#EDE9FE;color:#5B21B6}
+.badge-nordic{background:#D1FAE5;color:#065F46}
+.badge-sup{background:#F3F4F6;color:#374151}
+.lvl{font-size:9px;opacity:.75;font-weight:700}
+/* ING CELL */
+.ing-cell{min-width:160px}
+.ilink{color:#1D4ED8;text-decoration:none;font-weight:600;font-size:12.5px}
+.ilink:hover{text-decoration:underline}
+.inci{font-size:10.5px;color:#6B7280;font-style:italic;margin-top:1px}
+.desc-cell{font-size:11px;color:#4B5563;line-height:1.4;min-width:180px}
+.sup-cell{font-size:11px;color:#6B7280;white-space:nowrap}
+/* PCT INPUT */
+.pct-in{width:56px;padding:4px 6px;border:1.5px solid #E5E7EB;border-radius:6px;font-size:12px;font-family:inherit;text-align:center;-moz-appearance:textfield;-webkit-appearance:none}
+.pct-in::-webkit-inner-spin-button,.pct-in::-webkit-outer-spin-button{-webkit-appearance:none}
+.pct-in:focus{outline:none;box-shadow:0 0 0 2px rgba(99,102,241,.2)}
+.unit{font-size:10px;color:#9CA3AF;margin-left:2px}
+.pct-cell{white-space:nowrap}
+.num-cell{font-variant-numeric:tabular-nums;font-weight:500;text-align:center}
+.muted{color:#9CA3AF;font-size:11px}
+.cost-cell{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+/* SUBTOTAL */
+.sub-row td{background:#F9FAFB;border-top:1.5px solid #E5E7EB;font-weight:600}
+.sub-label{text-align:right;color:#6B7280;font-size:11px;font-style:italic}
+.sub-val{text-align:right;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+/* SET TOTAL */
+.set-row{padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.set-label{font-size:11px;color:rgba(255,255,255,.75);font-weight:500}
+.set-val{font-size:16px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+/* FOOTER */
+.footer{text-align:center;padding:28px;color:#9CA3AF;font-size:11px;border-top:1px solid #E5E7EB;margin-top:8px}
+@media(max-width:600px){
+  .site-hdr,.sum-strip,.main{padding-left:16px;padding-right:16px}
+  .bar-sub,.desc-cell{display:none}
+  .hdr-sub{display:none}
+}
+</style>
+</head>
+<body>
+<header class="site-hdr">
+  <div class="hdr-row">
+    <span class="hdr-title">S C R U B B I T</span>
+    <span class="hdr-sub">Active Ingredient Formula Sheet &middot; Blossom Bar v1.0 &middot; Phase 1 (6 Bars)</span>
+    <span class="hdr-ver">v5 &middot; 2026-06-18 &middot; ALL BARS LOCKED &#128274;</span>
+  </div>
+</header>
+<div class="sum-strip">
+  <span class="sum-lbl">Active Cost / SET</span>
+  
+      <div class="s-card">
+        <div class="s-name"><span>🍐</span> Morning Pear</div>
+        <div class="s-val" id="sum_mp">23.02</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+      <div class="s-card">
+        <div class="s-name"><span>💙</span> Bluebell Veil</div>
+        <div class="s-val" id="sum_bv">29.96</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+      <div class="s-card">
+        <div class="s-name"><span>🌸</span> Rosy Heliotrope</div>
+        <div class="s-val" id="sum_rh">20.25</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+      <div class="s-card">
+        <div class="s-name"><span>🏝</span> Coconut Coast</div>
+        <div class="s-val" id="sum_cc">25.52</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+      <div class="s-card">
+        <div class="s-name"><span>🌿</span> Gardenia Arbor</div>
+        <div class="s-val" id="sum_ga">21.54</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+      <div class="s-card">
+        <div class="s-name"><span>🤍</span> Bare Bloom</div>
+        <div class="s-val" id="sum_bb">15.84</div>
+        <div class="s-lbl">THB / SET</div>
+      </div>
+</div>
+<div class="main">
+
+  <div class="bar" id="bar_mp">
+    <div class="bar-hdr" style="background:#9B7A00">
+      <span class="bar-emoji">🍐</span>
+      <div>
+        <div class="bar-name">MORNING PEAR</div>
+        <div class="bar-sub">Natural Purple Color-Protective Bar · All Color-Treated Hair</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#7A6100">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-oxidant-cosmetic-ingredients/131-pure-ferulic-acid%E2%84%A2-98.html" target="_blank" rel="noopener">Pure-Ferulic Acid™</a>
+            <div class="inci">Ferulic Acid</div>
+          </td>
+          <td class="desc-cell">Antioxidant — UV + color protection; synergises Vitamin E for 2–4× efficacy boost</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_s1"
+              data-price="600.74" data-pack="100" data-id="mp_s1"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_s1">0.50 g</td>
+          <td class="num-cell muted">6.01</td>
+          <td class="cost-cell" id="cost_mp_s1">3.00</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://aromantic.co.uk/products/lingonberry-glycerol-extract-organic" target="_blank" rel="noopener">Lingonberry Extract</a>
+            <div class="inci">Vaccinium Vitis-Idaea Fruit Extract</div>
+          </td>
+          <td class="desc-cell">Nordic COSMOS organic — tone-neutral antioxidant; Vitamin C + E + flavonoids; ships to Sweden</td>
+          <td class="sup-cell">Aromantic UK 🇬🇧</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_s2"
+              data-price="1075" data-pack="100" data-id="mp_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_s2">0.50 g</td>
+          <td class="num-cell muted">10.75</td>
+          <td class="cost-cell" id="cost_mp_s2">5.38</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/natural/33713-myferment%E2%84%A2-rice-berry-rice-berry-ferment-filtrate.html" target="_blank" rel="noopener">MyFerment™ Rice Berry</a>
+            <div class="inci">Rice Ferment Filtrate</div>
+          </td>
+          <td class="desc-cell">L1 Fermented Oryza sativa — natural purple pigment; anthocyanins + gamma oryzanol; antioxidant</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_s3"
+              data-price="345.06" data-pack="100" data-id="mp_s3"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_s3">0.50 g</td>
+          <td class="num-cell muted">3.45</td>
+          <td class="cost-cell" id="cost_mp_s3">1.73</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/chelating-agent/6195-phytic-acid-natural-chelating-agent.html" target="_blank" rel="noopener">Phytic Acid (50% liq.)</a>
+            <div class="inci">Phytic Acid</div>
+          </td>
+          <td class="desc-cell">Chelating agent — binds Fe/Cu from hard water; prevents brassiness; add at cool-down &lt;40°C</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_s4"
+              data-price="432.38" data-pack="100" data-id="mp_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_s4">0.50 g</td>
+          <td class="num-cell muted">4.32</td>
+          <td class="cost-cell" id="cost_mp_s4">2.16</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_mp_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#7A6100">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-oxidant-cosmetic-ingredients/131-pure-ferulic-acid%E2%84%A2-98.html" target="_blank" rel="noopener">Pure-Ferulic Acid™</a>
+            <div class="inci">Ferulic Acid</div>
+          </td>
+          <td class="desc-cell">Antioxidant — UV + color protection; synergises Vitamin E for 2–4× efficacy boost</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_c1"
+              data-price="600.74" data-pack="100" data-id="mp_c1"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_c1">0.50 g</td>
+          <td class="num-cell muted">6.01</td>
+          <td class="cost-cell" id="cost_mp_c1">3.00</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://aromantic.co.uk/products/lingonberry-glycerol-extract-organic" target="_blank" rel="noopener">Lingonberry Extract</a>
+            <div class="inci">Vaccinium Vitis-Idaea Fruit Extract</div>
+          </td>
+          <td class="desc-cell">Nordic COSMOS organic — tone-neutral antioxidant; Vitamin C + E + flavonoids</td>
+          <td class="sup-cell">Aromantic UK 🇬🇧</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_c2"
+              data-price="1075" data-pack="100" data-id="mp_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_c2">0.50 g</td>
+          <td class="num-cell muted">10.75</td>
+          <td class="cost-cell" id="cost_mp_c2">5.38</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/197-trehalose-trehalose.html" target="_blank" rel="noopener">TreMoisture™ (Trehalose)</a>
+            <div class="inci">Trehalose</div>
+          </td>
+          <td class="desc-cell">L1 Yeast-fermented osmoprotectant — heat damage protection; moisture retention</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_c3"
+              data-price="136.32" data-pack="100" data-id="mp_c3"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_c3">0.50 g</td>
+          <td class="num-cell muted">1.36</td>
+          <td class="cost-cell" id="cost_mp_c3">0.68</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/search?controller=search&s=Rice+Vitamin" target="_blank" rel="noopener">Rice Vitamin™ (Inositol)</a>
+            <div class="inci">Inositol</div>
+          </td>
+          <td class="desc-cell">Vitamin B8 — penetrates hair cortex; color retention + fiber integrity</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_mp_c4"
+              data-price="339.37" data-pack="100" data-id="mp_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_mp_c4">0.50 g</td>
+          <td class="num-cell muted">3.39</td>
+          <td class="cost-cell" id="cost_mp_c4">1.70</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_mp_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#9B7A00">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_mp">23.02 THB</span>
+    </div>
+  </div>
+  <div class="bar" id="bar_bv">
+    <div class="bar-hdr" style="background:#3B4FC4">
+      <span class="bar-emoji">💙</span>
+      <div>
+        <div class="bar-name">BLUEBELL VEIL</div>
+        <div class="bar-sub">Volume & Anti-Shedding · Advanced Peptide Technology</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#2D3FAE">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L3</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/hair-growth-ingredients/6891-biotinyl-ghk-1000ppm-biotinoyl-tripeptide-1-accelerate-hair-eyelash-growth.html" target="_blank" rel="noopener">Biotinoyl Tripeptide-1</a>
+            <div class="inci">Biotinoyl Tripeptide-1</div>
+          </td>
+          <td class="desc-cell">L3 Advanced Peptide — Biotin-linked GHK; follicle anchoring zone; reduces shedding; increases hair density</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_s1"
+              data-price="1213.0" data-pack="100" data-id="bv_s1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_s1">0.50 g</td>
+          <td class="num-cell muted">12.13</td>
+          <td class="cost-cell" id="cost_bv_s1">6.07</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.alexmo-cosmetics.de/Schachtelhalm-Extrakt-GW,-100ml" target="_blank" rel="noopener">Horsetail Extract</a>
+            <div class="inci">Equisetum Arvense Extract</div>
+          </td>
+          <td class="desc-cell">Nordic silica-rich meadow herb — supports keratin structure; thickness + resilience</td>
+          <td class="sup-cell">alexmo-cosmetics.de 🇩🇪</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_s2"
+              data-price="1018.0" data-pack="100" data-id="bv_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_s2">0.50 g</td>
+          <td class="num-cell muted">10.18</td>
+          <td class="cost-cell" id="cost_bv_s2">5.09</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/search?controller=search&s=Encapsulated+Caffeine" target="_blank" rel="noopener">Encapsulated Caffeine</a>
+            <div class="inci">Caffeine</div>
+          </td>
+          <td class="desc-cell">Cyclodextrin-encapsulated caffeine — enhanced follicle penetration; DHT inhibitor; stimulates growth cycle</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_s3"
+              data-price="813.0" data-pack="100" data-id="bv_s3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_s3">0.50 g</td>
+          <td class="num-cell muted">8.13</td>
+          <td class="cost-cell" id="cost_bv_s3">4.07</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-wrinkle/33171-extreme-b3-vitamin-b3-niacinamide-highest-purity.html" target="_blank" rel="noopener">Niacinamide (Extreme-B3™)</a>
+            <div class="inci">Niacinamide</div>
+          </td>
+          <td class="desc-cell">Vitamin B3 — scalp barrier reinforcement; sebum regulation; anti-inflammatory</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_s4"
+              data-price="186.1" data-pack="100" data-id="bv_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_s4">0.50 g</td>
+          <td class="num-cell muted">1.86</td>
+          <td class="cost-cell" id="cost_bv_s4">0.93</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_bv_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#2D3FAE">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L3</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/hair-growth-ingredients/6891-biotinyl-ghk-1000ppm-biotinoyl-tripeptide-1-accelerate-hair-eyelash-growth.html" target="_blank" rel="noopener">Biotinoyl Tripeptide-1</a>
+            <div class="inci">Biotinoyl Tripeptide-1</div>
+          </td>
+          <td class="desc-cell">L3 Advanced Peptide — Biotin-linked GHK; follicle anchoring; reduces shedding; increases density</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_c1"
+              data-price="1213.0" data-pack="100" data-id="bv_c1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_c1">0.50 g</td>
+          <td class="num-cell muted">12.13</td>
+          <td class="cost-cell" id="cost_bv_c1">6.07</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.alexmo-cosmetics.de/Schachtelhalm-Extrakt-GW,-100ml" target="_blank" rel="noopener">Horsetail Extract</a>
+            <div class="inci">Equisetum Arvense Extract</div>
+          </td>
+          <td class="desc-cell">Nordic silica-rich meadow herb — supports keratin structure; thickness + resilience</td>
+          <td class="sup-cell">alexmo-cosmetics.de 🇩🇪</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_c2"
+              data-price="1018.0" data-pack="100" data-id="bv_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_c2">0.50 g</td>
+          <td class="num-cell muted">10.18</td>
+          <td class="cost-cell" id="cost_bv_c2">5.09</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/proteins/126155-hydrolyzed-plant-keratin-plant-based-keratin-liquid.html" target="_blank" rel="noopener">Hydrolyzed Plant Keratin</a>
+            <div class="inci">Hydrolyzed Pea Protein</div>
+          </td>
+          <td class="desc-cell">Vegan pea keratin — film-forming; volume + body; reduced breakage; no EU wheat allergen</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_c3"
+              data-price="302.1" data-pack="100" data-id="bv_c3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_c3">0.50 g</td>
+          <td class="num-cell muted">3.02</td>
+          <td class="cost-cell" id="cost_bv_c3">1.51</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/chloride-based-hair-conditioner/6199-panthenyl-hydroxypropyl-steardimonium-chloride.html" target="_blank" rel="noopener">Condi-B5™</a>
+            <div class="inci">Panthenyl Hydroxypropyl Steardimonium Chloride</div>
+          </td>
+          <td class="desc-cell">Cationic conditioning + Panthenol B5 — substantive in rinse-off; reduces breakage; flexibility</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bv_c4"
+              data-price="229.6" data-pack="100" data-id="bv_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bv_c4">0.50 g</td>
+          <td class="num-cell muted">2.30</td>
+          <td class="cost-cell" id="cost_bv_c4">1.15</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_bv_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#3B4FC4">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_bv">29.96 THB</span>
+    </div>
+  </div>
+  <div class="bar" id="bar_rh">
+    <div class="bar-hdr" style="background:#9C3060">
+      <span class="bar-emoji">🌸</span>
+      <div>
+        <div class="bar-name">ROSY HELIOTROPE</div>
+        <div class="bar-sub">Soft, Smooth &amp; Radiant Hair for Everyday Happiness · The Heart of Scrubbit</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#7C2050">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/bioferment/481-biosaccharide-gum-1.html" target="_blank" rel="noopener">Biosaccharide Gum-1</a>
+            <div class="inci">Biosaccharide Gum-1</div>
+          </td>
+          <td class="desc-cell">L1 Fermentation from sorbitol — film-forming biopolymer; moisture sealing; smoothing + shine</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_s1"
+              data-price="278.14" data-pack="100" data-id="rh_s1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_s1">0.50 g</td>
+          <td class="num-cell muted">2.78</td>
+          <td class="cost-cell" id="cost_rh_s1">1.39</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.alexmo-cosmetics.de/Lindenblueten-Extrakt-GW,-100ml_1" target="_blank" rel="noopener">Linden Blossom Extract</a>
+            <div class="inci">Tilia Cordata Flower Extract</div>
+          </td>
+          <td class="desc-cell">Nordic Tilia cordata — botanical polysaccharides + flavonoids; softness, comfort, calming</td>
+          <td class="sup-cell">alexmo-cosmetics.de 🇩🇪</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_s2"
+              data-price="1070" data-pack="100" data-id="rh_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_s2">0.50 g</td>
+          <td class="num-cell muted">10.70</td>
+          <td class="cost-cell" id="cost_rh_s2">5.35</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/35816-betaine-trimethylglycine-aminocoat.html" target="_blank" rel="noopener">Betaine (Aminocoat™)</a>
+            <div class="inci">Betaine</div>
+          </td>
+          <td class="desc-cell">Osmoprotectant humectant — protects scalp from osmotic stress; gentle hydration</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_s3"
+              data-price="104.9" data-pack="100" data-id="rh_s3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_s3">0.50 g</td>
+          <td class="num-cell muted">1.05</td>
+          <td class="cost-cell" id="cost_rh_s3">0.52</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/197-trehalose-trehalose.html" target="_blank" rel="noopener">TreMoisture™ (Trehalose)</a>
+            <div class="inci">Trehalose</div>
+          </td>
+          <td class="desc-cell">Yeast-fermented osmoprotectant — protects fiber from dehydration + heat damage &gt;70°C</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_s4"
+              data-price="136.32" data-pack="100" data-id="rh_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_s4">0.50 g</td>
+          <td class="num-cell muted">1.36</td>
+          <td class="cost-cell" id="cost_rh_s4">0.68</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_rh_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#7C2050">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/bioferment/481-biosaccharide-gum-1.html" target="_blank" rel="noopener">Biosaccharide Gum-1</a>
+            <div class="inci">Biosaccharide Gum-1</div>
+          </td>
+          <td class="desc-cell">L1 Fermentation biopolymer — moisture sealing; smoothing; radiance via optical film</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_c1"
+              data-price="278.14" data-pack="100" data-id="rh_c1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_c1">0.50 g</td>
+          <td class="num-cell muted">2.78</td>
+          <td class="cost-cell" id="cost_rh_c1">1.39</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.alexmo-cosmetics.de/Lindenblueten-Extrakt-GW,-100ml_1" target="_blank" rel="noopener">Linden Blossom Extract</a>
+            <div class="inci">Tilia Cordata Flower Extract</div>
+          </td>
+          <td class="desc-cell">Nordic Tilia cordata — botanical polysaccharides; softness, comfort; completes Softness Ecosystem</td>
+          <td class="sup-cell">alexmo-cosmetics.de 🇩🇪</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_c2"
+              data-price="1070" data-pack="100" data-id="rh_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_c2">0.50 g</td>
+          <td class="num-cell muted">10.70</td>
+          <td class="cost-cell" id="cost_rh_c2">5.35</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/257-MOIST72.html" target="_blank" rel="noopener">MOIST72™</a>
+            <div class="inci">Sodium PCA, Sodium Lactate, Arginine, 13 Amino Acids</div>
+          </td>
+          <td class="desc-cell">NMF complex 72% — Sodium PCA + Sodium Lactate + 13 amino acids; deep conditioning softness + shine</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_c3"
+              data-price="882.1" data-pack="100" data-id="rh_c3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_c3">0.50 g</td>
+          <td class="num-cell muted">8.82</td>
+          <td class="cost-cell" id="cost_rh_c3">4.41</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/chloride-based-hair-conditioner/6199-panthenyl-hydroxypropyl-steardimonium-chloride.html" target="_blank" rel="noopener">Condi-B5™</a>
+            <div class="inci">Panthenyl Hydroxypropyl Steardimonium Chloride</div>
+          </td>
+          <td class="desc-cell">Cationic conditioning + B5 — reduces breakage; flexibility + elasticity; smooth everyday finish</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_rh_c4"
+              data-price="229.6" data-pack="100" data-id="rh_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_rh_c4">0.50 g</td>
+          <td class="num-cell muted">2.30</td>
+          <td class="cost-cell" id="cost_rh_c4">1.15</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_rh_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#9C3060">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_rh">20.25 THB</span>
+    </div>
+  </div>
+  <div class="bar" id="bar_cc">
+    <div class="bar-hdr" style="background:#1A6B45">
+      <span class="bar-emoji">🏝</span>
+      <div>
+        <div class="bar-name">COCONUT COAST</div>
+        <div class="bar-sub">Repair &amp; Deep Moisture · For Severely Damaged Hair</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#105535">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L2</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/6227-hydrolysed-algin-chlorella-vulgaris.html" target="_blank" rel="noopener">HydroAlgae™</a>
+            <div class="inci">Hydrolyzed Algin, Chlorella Vulgaris Extract</div>
+          </td>
+          <td class="desc-cell">L2 Marine cell tech — Algin coats damaged cuticle; Chlorella delivers amino acids for structural repair</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_s1"
+              data-price="1752.1" data-pack="100" data-id="cc_s1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_s1">0.50 g</td>
+          <td class="num-cell muted">17.52</td>
+          <td class="cost-cell" id="cost_cc_s1">8.76</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/marine-extracts-cosmetic-ingredients/32653-ascophyllum-nodosum-extract-fucoidan-4-fucose-1.html" target="_blank" rel="noopener">Ascophyllum Nodosum Extract</a>
+            <div class="inci">Ascophyllum Nodosum Extract</div>
+          </td>
+          <td class="desc-cell">Norwegian knotted wrack — Fucoidan 4%; marine minerals; moisture retention + anti-inflammatory</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_s2"
+              data-price="310.0" data-pack="100" data-id="cc_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_s2">0.50 g</td>
+          <td class="num-cell muted">3.10</td>
+          <td class="cost-cell" id="cost_cc_s2">1.55</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/hair-growth-ingredients/127173-l-arginine-hcl-l-arginine-hydrochloride.html" target="_blank" rel="noopener">L-Arginine HCl</a>
+            <div class="inci">Arginine</div>
+          </td>
+          <td class="desc-cell">Amino acid — cationic at low pH; penetrates damaged fiber; rebuilds keratin; reduces breakage</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_s3"
+              data-price="138.9" data-pack="100" data-id="cc_s3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_s3">0.50 g</td>
+          <td class="num-cell muted">1.39</td>
+          <td class="cost-cell" id="cost_cc_s3">0.69</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/6873-d-panthenol-care-pro-vitamin-b5-100-liquid.html" target="_blank" rel="noopener">D-Panthenol (Pro-Vitamin B5)</a>
+            <div class="inci">Panthenol</div>
+          </td>
+          <td class="desc-cell">Pure D-Panthenol 100% liquid — penetrates cortex; restores flexibility + moisture; synergises Arginine</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_s4"
+              data-price="163.96" data-pack="100" data-id="cc_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_s4">0.50 g</td>
+          <td class="num-cell muted">1.64</td>
+          <td class="cost-cell" id="cost_cc_s4">0.82</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_cc_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#105535">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L2</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/6227-hydrolysed-algin-chlorella-vulgaris.html" target="_blank" rel="noopener">HydroAlgae™</a>
+            <div class="inci">Hydrolyzed Algin, Chlorella Vulgaris Extract</div>
+          </td>
+          <td class="desc-cell">L2 Marine cell tech — Algin + Chlorella; dual cuticle repair + structural rebuild</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_c1"
+              data-price="1752.1" data-pack="100" data-id="cc_c1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_c1">0.50 g</td>
+          <td class="num-cell muted">17.52</td>
+          <td class="cost-cell" id="cost_cc_c1">8.76</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/marine-extracts-cosmetic-ingredients/32653-ascophyllum-nodosum-extract-fucoidan-4-fucose-1.html" target="_blank" rel="noopener">Ascophyllum Nodosum Extract</a>
+            <div class="inci">Ascophyllum Nodosum Extract</div>
+          </td>
+          <td class="desc-cell">Norwegian knotted wrack — Fucoidan 4%; marine moisture + anti-inflammatory finish</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_c2"
+              data-price="310.0" data-pack="100" data-id="cc_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_c2">0.50 g</td>
+          <td class="num-cell muted">3.10</td>
+          <td class="cost-cell" id="cost_cc_c2">1.55</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/hair-care-cosmetic-ingredients/32654-hydrolyzed-plant-keratin-hydrolyzed-pea-protein.html" target="_blank" rel="noopener">Hydrolyzed Plant Keratin</a>
+            <div class="inci">Hydrolyzed Pea Protein</div>
+          </td>
+          <td class="desc-cell">Vegan pea keratin — fills cuticle gaps; reduces breakage + frizz; protein layer on HydroAlgae</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_c3"
+              data-price="302.1" data-pack="100" data-id="cc_c3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_c3">0.50 g</td>
+          <td class="num-cell muted">3.02</td>
+          <td class="cost-cell" id="cost_cc_c3">1.51</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/eco-extract/123-calendula-extract-calendula-flower-calendula-extract.html" target="_blank" rel="noopener">Calendula Extract</a>
+            <div class="inci">Calendula Officinalis Flower Extract</div>
+          </td>
+          <td class="desc-cell">Calendula flower — anti-inflammatory; comforts sensitized scalp; soft shine finish</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_cc_c4"
+              data-price="374.6" data-pack="100" data-id="cc_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_cc_c4">0.50 g</td>
+          <td class="num-cell muted">3.75</td>
+          <td class="cost-cell" id="cost_cc_c4">1.87</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_cc_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#1A6B45">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_cc">25.52 THB</span>
+    </div>
+  </div>
+  <div class="bar" id="bar_ga">
+    <div class="bar-hdr" style="background:#2A5E22">
+      <span class="bar-emoji">🌿</span>
+      <div>
+        <div class="bar-name">GARDENIA ARBOR</div>
+        <div class="bar-sub">Spa Detox &amp; Scalp Restore · Active + Transition-Friendly</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#1A4E14">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">ADT</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">MicroMul EGCG™</a>
+            <div class="inci">Epigallocatechin Gallate</div>
+          </td>
+          <td class="desc-cell">ADT microemulsion — EGCG nano-droplets; antioxidant ~30× Vitamin C; scalp detox from free radicals + chemical residue</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_s1"
+              data-price="882.1" data-pack="100" data-id="ga_s1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_s1">0.50 g</td>
+          <td class="num-cell muted">8.82</td>
+          <td class="cost-cell" id="cost_ga_s1">4.41</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">Willow Bark Extract</a>
+            <div class="inci">Salix Alba Bark Extract</div>
+          </td>
+          <td class="desc-cell">Nordic White Willow — natural salicylates; scalp clarify + removes buildup; EU limit 0.5% rinse-off ✓</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_s2"
+              data-price="737.1" data-pack="100" data-id="ga_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_s2">0.50 g</td>
+          <td class="num-cell muted">7.37</td>
+          <td class="cost-cell" id="cost_ga_s2">3.69</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">Zinc PCA</a>
+            <div class="inci">Zinc PCA</div>
+          </td>
+          <td class="desc-cell">Zinc pyroglutamate — sebum regulation; P. acnes antibacterial; rebalances scalp microenvironment</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_s3"
+              data-price="592.1" data-pack="100" data-id="ga_s3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_s3">0.50 g</td>
+          <td class="num-cell muted">5.92</td>
+          <td class="cost-cell" id="cost_ga_s3">2.96</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/other-hair-conditioning-agent/8353-hair-prebiotic.html" target="_blank" rel="noopener">Hair-Prebiotic™ (FOS)</a>
+            <div class="inci">Fructooligosaccharides</div>
+          </td>
+          <td class="desc-cell">Plant-derived prebiotic FOS — adheres in rinse-off; restores scalp microbiome diversity</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_s4"
+              data-price="157.1" data-pack="100" data-id="ga_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_s4">0.50 g</td>
+          <td class="num-cell muted">1.57</td>
+          <td class="cost-cell" id="cost_ga_s4">0.79</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_ga_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#1A4E14">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">ADT</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">MicroMul EGCG™</a>
+            <div class="inci">Epigallocatechin Gallate</div>
+          </td>
+          <td class="desc-cell">ADT microemulsion — EGCG nano-droplets; continues antioxidant protection in conditioner step</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_c1"
+              data-price="882.1" data-pack="100" data-id="ga_c1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_c1">0.50 g</td>
+          <td class="num-cell muted">8.82</td>
+          <td class="cost-cell" id="cost_ga_c1">4.41</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">Pine Bark Extract</a>
+            <div class="inci">Pinus Sylvestris Bark Extract</div>
+          </td>
+          <td class="desc-cell">Scots Pine (Nordic boreal) — OPC proanthocyanidins; scalp microcirculation; anti-inflammatory restore</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_c2"
+              data-price="592.1" data-pack="100" data-id="ga_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_c2">0.50 g</td>
+          <td class="num-cell muted">5.92</td>
+          <td class="cost-cell" id="cost_ga_c2">2.96</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com" target="_blank" rel="noopener">White Tea Extract</a>
+            <div class="inci">Camellia Sinensis Leaf Extract</div>
+          </td>
+          <td class="desc-cell">White tea, young bud harvest — highest catechin grade; antioxidant conditioning finish</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_c3"
+              data-price="302.1" data-pack="100" data-id="ga_c3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_c3">0.50 g</td>
+          <td class="num-cell muted">3.02</td>
+          <td class="cost-cell" id="cost_ga_c3">1.51</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/6873-d-panthenol-care-pro-vitamin-b5-100-liquid.html" target="_blank" rel="noopener">D-Panthenol (Pro-Vitamin B5)</a>
+            <div class="inci">Panthenol</div>
+          </td>
+          <td class="desc-cell">Pure D-Panthenol 100% liquid — B5; restores flexibility + moisture after detox cleansing</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_ga_c4"
+              data-price="163.96" data-pack="100" data-id="ga_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_ga_c4">0.50 g</td>
+          <td class="num-cell muted">1.64</td>
+          <td class="cost-cell" id="cost_ga_c4">0.82</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_ga_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#2A5E22">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_ga">21.54 THB</span>
+    </div>
+  </div>
+  <div class="bar" id="bar_bb">
+    <div class="bar-hdr" style="background:#4A4A4A">
+      <span class="bar-emoji">🤍</span>
+      <div>
+        <div class="bar-name">BARE BLOOM</div>
+        <div class="bar-sub">Fragrance-Free Sensitive Scalp · Clean &amp; Gentle</div>
+      </div>
+      <div class="lock-badge">&#128274; LOCKED</div>
+    </div>
+    
+    <div class="sub-hdr" style="background:#333333">&#129340; Shampoo Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/31742-beta-glucan-70-oat-extract-water-soluble.html" target="_blank" rel="noopener">Beta-Glucan 70% (Oat-Derived)</a>
+            <div class="inci">Beta-Glucan</div>
+          </td>
+          <td class="desc-cell">L1 Fermentation-derived — purified oat beta-glucan 70%; scalp barrier repair; reduces TEWL; fragrance-free safe</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_s1"
+              data-price="867.1" data-pack="100" data-id="bb_s1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_s1">0.50 g</td>
+          <td class="num-cell muted">8.67</td>
+          <td class="cost-cell" id="cost_bb_s1">4.34</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-irritant/1398-colloidal-oatmeal-avena-sativa-oat-kernel-meal-aveeno.html" target="_blank" rel="noopener">Colloidal Oatmeal</a>
+            <div class="inci">Avena Sativa (Oat) Kernel Meal</div>
+          </td>
+          <td class="desc-cell">Nordic Avena Sativa — avenanthramides (anti-inflammatory polyphenols); FDA/EU skin protectant; Aveeno benchmark</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_s2"
+              data-price="152.75" data-pack="100" data-id="bb_s2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_s2">0.50 g</td>
+          <td class="num-cell muted">1.53</td>
+          <td class="cost-cell" id="cost_bb_s2">0.76</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-irritant/1587-bisabolol-alpha-bisabolol-eq-bisabolol-rac.html" target="_blank" rel="noopener">Pure Bisabolol</a>
+            <div class="inci">Bisabolol</div>
+          </td>
+          <td class="desc-cell">Racemic alpha-bisabolol — zero Compositae allergens; EU 2023/1545 Annex III compliant (MySkinRecipes cert.) ✓</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_s3"
+              data-price="703.0" data-pack="100" data-id="bb_s3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_s3">0.50 g</td>
+          <td class="num-cell muted">7.03</td>
+          <td class="cost-cell" id="cost_bb_s3">3.52</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/75-allantoin-allantoin-reduces-irritation-anti-allergic-for-sensitive-skin.html" target="_blank" rel="noopener">Allantoin</a>
+            <div class="inci">Allantoin</div>
+          </td>
+          <td class="desc-cell">USP-grade — keratoplastic; gentle scalp cell renewal; anti-irritant; synergises with Bisabolol</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_s4"
+              data-price="65.74" data-pack="100" data-id="bb_s4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_s4">0.50 g</td>
+          <td class="num-cell muted">0.66</td>
+          <td class="cost-cell" id="cost_bb_s4">0.33</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Shampoo active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_bb_s">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="sub-hdr" style="background:#333333">&#128167; Conditioner Bar</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:110px">Role</th>
+          <th style="min-width:180px">Ingredient</th>
+          <th style="min-width:200px">Description</th>
+          <th style="width:140px">Supplier</th>
+          <th style="width:85px">%</th>
+          <th style="width:65px">g/bar</th>
+          <th style="width:80px">THB/g</th>
+          <th style="width:95px">Cost/bar</th>
+        </tr></thead>
+        <tbody>
+        <tr>
+          <td><span class="badge badge-biotech">&#129516; Biotech <span class="lvl">L1</span></span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/31742-beta-glucan-70-oat-extract-water-soluble.html" target="_blank" rel="noopener">Beta-Glucan 70% (Oat-Derived)</a>
+            <div class="inci">Beta-Glucan</div>
+          </td>
+          <td class="desc-cell">L1 Fermentation-derived beta-glucan — scalp barrier restore in conditioner step; anti-inflammatory</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_c1"
+              data-price="867.1" data-pack="100" data-id="bb_c1"
+              oninput="recalc(this)"
+              style="border-color:#7C3AED"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_c1">0.50 g</td>
+          <td class="num-cell muted">8.67</td>
+          <td class="cost-cell" id="cost_bb_c1">4.34</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-nordic">&#9685; Nordic Hero</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-irritant/1398-colloidal-oatmeal-avena-sativa-oat-kernel-meal-aveeno.html" target="_blank" rel="noopener">Colloidal Oatmeal</a>
+            <div class="inci">Avena Sativa (Oat) Kernel Meal</div>
+          </td>
+          <td class="desc-cell">Nordic oat — avenanthramides; clinical soothing standard; fragrance-free sensitive skin benchmark</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_c2"
+              data-price="152.75" data-pack="100" data-id="bb_c2"
+              oninput="recalc(this)"
+              style="border-color:#065F46"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_c2">0.50 g</td>
+          <td class="num-cell muted">1.53</td>
+          <td class="cost-cell" id="cost_bb_c2">0.76</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/moisturizer/6873-d-panthenol-care-pro-vitamin-b5-100-liquid.html" target="_blank" rel="noopener">D-Panthenol (Pro-Vitamin B5)</a>
+            <div class="inci">Panthenol</div>
+          </td>
+          <td class="desc-cell">Pure D-Panthenol 100% liquid — B5; restores moisture + flexibility; gentle fragrance-free conditioning finish</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_c3"
+              data-price="163.96" data-pack="100" data-id="bb_c3"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_c3">0.50 g</td>
+          <td class="num-cell muted">1.64</td>
+          <td class="cost-cell" id="cost_bb_c3">0.82</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-sup">&#9702; Supporting</span></td>
+          <td class="ing-cell">
+            <a class="ilink" href="https://www.myskinrecipes.com/shop/en/anti-irritant/1278-phytosterols.html" target="_blank" rel="noopener">Phytosterols</a>
+            <div class="inci">Phytosterols</div>
+          </td>
+          <td class="desc-cell">Plant sterols (beta-sitosterol, campesterol) — lipid barrier reinforcement; reduces TEWL; mirrors scalp natural lipids</td>
+          <td class="sup-cell">MySkinRecipes 🇹🇭</td>
+          <td class="pct-cell">
+            <input class="pct-in" type="number" step="0.1" min="0" max="100"
+              value="0.5" id="pct_bb_c4"
+              data-price="196.25" data-pack="100" data-id="bb_c4"
+              oninput="recalc(this)"
+              style="border-color:#D1D5DB"><span class="unit">%</span>
+          </td>
+          <td class="num-cell" id="g_bb_c4">0.50 g</td>
+          <td class="num-cell muted">1.96</td>
+          <td class="cost-cell" id="cost_bb_c4">0.98</td>
+        </tr>
+          
+        <tr class="sub-row">
+          <td colspan="7" class="sub-label">Conditioner active cost / bar &rarr;</td>
+          <td class="sub-val" id="sub_sub_bb_c">—</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="set-row" style="background:#4A4A4A">
+      <span class="set-label">&#9654; SET TOTAL &mdash; Shampoo + Conditioner active cost</span>
+      <span class="set-val" id="set_bb">15.84 THB</span>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  SCRUBBIT Sweden &middot; Active Ingredient Formula Sheet v5 &middot; 2026-06-18 &middot;
+  All pricing in THB per 100 g/ml &middot; Cost = (% &divide; 100) &times; 100 g &times; (Price &divide; Pack Size) &middot;
+  Edit % fields to recalculate cost live
+</div>
+<script>
+function recalc(inp){
+  var pct=parseFloat(inp.value)||0;
+  var price=parseFloat(inp.dataset.price);
+  var pack=parseFloat(inp.dataset.pack);
+  var id=inp.dataset.id;
+  var g=(pct/100)*100;
+  var cost=g*(price/pack);
+  var ge=document.getElementById('g_'+id);
+  var ce=document.getElementById('cost_'+id);
+  if(ge)ge.textContent=g.toFixed(2)+' g';
+  if(ce)ce.textContent=cost.toFixed(2);
+  recalcAll();
+}
+function recalcAll(){
+  var st_mp=0,ct_mp=0;
+  var ci=document.getElementById('cost_mp_s1'); if(ci)st_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_s2'); if(ci)st_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_s3'); if(ci)st_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_s4'); if(ci)st_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_c1'); if(ci)ct_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_c2'); if(ci)ct_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_c3'); if(ci)ct_mp+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_mp_c4'); if(ci)ct_mp+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_mp_s'); if(ss)ss.textContent=st_mp.toFixed(2);
+  var cs=document.getElementById('sub_mp_c'); if(cs)cs.textContent=ct_mp.toFixed(2);
+  var se=document.getElementById('set_mp'); if(se)se.textContent=(st_mp+ct_mp).toFixed(2)+' THB';
+  var su=document.getElementById('sum_mp'); if(su)su.textContent=(st_mp+ct_mp).toFixed(2);
+  var st_bv=0,ct_bv=0;
+  var ci=document.getElementById('cost_bv_s1'); if(ci)st_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_s2'); if(ci)st_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_s3'); if(ci)st_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_s4'); if(ci)st_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_c1'); if(ci)ct_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_c2'); if(ci)ct_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_c3'); if(ci)ct_bv+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bv_c4'); if(ci)ct_bv+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_bv_s'); if(ss)ss.textContent=st_bv.toFixed(2);
+  var cs=document.getElementById('sub_bv_c'); if(cs)cs.textContent=ct_bv.toFixed(2);
+  var se=document.getElementById('set_bv'); if(se)se.textContent=(st_bv+ct_bv).toFixed(2)+' THB';
+  var su=document.getElementById('sum_bv'); if(su)su.textContent=(st_bv+ct_bv).toFixed(2);
+  var st_rh=0,ct_rh=0;
+  var ci=document.getElementById('cost_rh_s1'); if(ci)st_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_s2'); if(ci)st_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_s3'); if(ci)st_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_s4'); if(ci)st_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_c1'); if(ci)ct_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_c2'); if(ci)ct_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_c3'); if(ci)ct_rh+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_rh_c4'); if(ci)ct_rh+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_rh_s'); if(ss)ss.textContent=st_rh.toFixed(2);
+  var cs=document.getElementById('sub_rh_c'); if(cs)cs.textContent=ct_rh.toFixed(2);
+  var se=document.getElementById('set_rh'); if(se)se.textContent=(st_rh+ct_rh).toFixed(2)+' THB';
+  var su=document.getElementById('sum_rh'); if(su)su.textContent=(st_rh+ct_rh).toFixed(2);
+  var st_cc=0,ct_cc=0;
+  var ci=document.getElementById('cost_cc_s1'); if(ci)st_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_s2'); if(ci)st_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_s3'); if(ci)st_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_s4'); if(ci)st_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_c1'); if(ci)ct_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_c2'); if(ci)ct_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_c3'); if(ci)ct_cc+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_cc_c4'); if(ci)ct_cc+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_cc_s'); if(ss)ss.textContent=st_cc.toFixed(2);
+  var cs=document.getElementById('sub_cc_c'); if(cs)cs.textContent=ct_cc.toFixed(2);
+  var se=document.getElementById('set_cc'); if(se)se.textContent=(st_cc+ct_cc).toFixed(2)+' THB';
+  var su=document.getElementById('sum_cc'); if(su)su.textContent=(st_cc+ct_cc).toFixed(2);
+  var st_ga=0,ct_ga=0;
+  var ci=document.getElementById('cost_ga_s1'); if(ci)st_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_s2'); if(ci)st_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_s3'); if(ci)st_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_s4'); if(ci)st_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_c1'); if(ci)ct_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_c2'); if(ci)ct_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_c3'); if(ci)ct_ga+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_ga_c4'); if(ci)ct_ga+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_ga_s'); if(ss)ss.textContent=st_ga.toFixed(2);
+  var cs=document.getElementById('sub_ga_c'); if(cs)cs.textContent=ct_ga.toFixed(2);
+  var se=document.getElementById('set_ga'); if(se)se.textContent=(st_ga+ct_ga).toFixed(2)+' THB';
+  var su=document.getElementById('sum_ga'); if(su)su.textContent=(st_ga+ct_ga).toFixed(2);
+  var st_bb=0,ct_bb=0;
+  var ci=document.getElementById('cost_bb_s1'); if(ci)st_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_s2'); if(ci)st_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_s3'); if(ci)st_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_s4'); if(ci)st_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_c1'); if(ci)ct_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_c2'); if(ci)ct_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_c3'); if(ci)ct_bb+=parseFloat(ci.textContent)||0;
+  var ci=document.getElementById('cost_bb_c4'); if(ci)ct_bb+=parseFloat(ci.textContent)||0;
+  var ss=document.getElementById('sub_bb_s'); if(ss)ss.textContent=st_bb.toFixed(2);
+  var cs=document.getElementById('sub_bb_c'); if(cs)cs.textContent=ct_bb.toFixed(2);
+  var se=document.getElementById('set_bb'); if(se)se.textContent=(st_bb+ct_bb).toFixed(2)+' THB';
+  var su=document.getElementById('sum_bb'); if(su)su.textContent=(st_bb+ct_bb).toFixed(2);
+}
+</script>
+</body>
+</html>
